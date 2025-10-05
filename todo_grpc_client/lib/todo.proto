@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package todo;
+
+service TodoService {
+  rpc CreateTodo (CreateTodoRequest) returns (TodoResponse);
+  rpc GetTodo (GetTodoRequest) returns (TodoResponse);
+  rpc UpdateTodo (UpdateTodoRequest) returns (TodoResponse);
+  rpc DeleteTodo (DeleteTodoRequest) returns (DeleteTodoResponse);
+  rpc ListTodos (ListTodosRequest) returns (ListTodosResponse);
+}
+
+message Todo {
+  string id = 1;
+  string title = 2;
+  string description = 3;
+  bool completed = 4;
+  int64 created_at = 5;
+  int64 updated_at = 6;
+}
+
+message CreateTodoRequest {
+  string title = 1;
+  string description = 2;
+}
+
+message GetTodoRequest {
+  string id = 1;
+}
+
+message UpdateTodoRequest {
+  string id = 1;
+  string title = 2;
+  string description = 3;
+  bool completed = 4;
+}
+
+message DeleteTodoRequest {
+  string id = 1;
+}
+
+message ListTodosRequest {}
+
+message TodoResponse {
+  Todo todo = 1;
+}
+
+message DeleteTodoResponse {
+  bool success = 1;
+}
+
+message ListTodosResponse {
+  repeated Todo todos = 1;
+}
